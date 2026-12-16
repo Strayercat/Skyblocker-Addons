@@ -17,8 +17,8 @@ public abstract class ProtectedStarScreenMixin {
         ProtectedStar.suppress(true);
     }
 
-    @Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V", shift = At.Shift.AFTER))
-    private void skyblockeraddons$drawStarOverItem(CallbackInfo ci, @Local(name = "graphics") GuiGraphicsExtractor graphics, @Local(name = "slot") Slot slot) {
+    @Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V", shift = At.Shift.AFTER))
+    private void skyblockeraddons$drawStarOverItem(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics, @Local(name = "slot", argsOnly = true) Slot slot) {
         ProtectedStar.suppress(false);
         ProtectedStar.drawOver(graphics, slot.getItem(), slot.x, slot.y);
     }
