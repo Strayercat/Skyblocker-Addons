@@ -15,6 +15,18 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    maven {
+        url = "https://maven.azureaaron.net/releases"
+        content {
+            includeGroup "net.azureaaron"
+        }
+    }
+    maven {
+        url = "https://maven.azureaaron.net/snapshots"
+        content {
+            includeGroup "net.azureaaron"
+        }
+    }
 }
 
 loom {
@@ -35,6 +47,9 @@ dependencies {
     implementation "net.fabricmc:fabric-language-kotlin:${project.flk_version}"
 
     implementation "maven.modrinth:skyblocker-liap:${project.skyblocker_version}"
+    compileOnly("net.azureaaron:dandelion:${project.dandelion_version}") {
+        transitive = false
+    }
 }
 
 processResources {
