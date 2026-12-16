@@ -12,6 +12,12 @@
   },
   "mixins": [
     "CommandSuggestionsMixin",
+    "DarkAuctionScreenMixin",
+    "DataTooltipInfoMixin",
+    "GeneralCategoryMixin",
+    "ItemProtectionMixin",
+    "ProtectedStarHudMixin",
+    "ProtectedStarScreenMixin",
     "ShortcutsConfigListWidgetInvoker",
     "ShortcutsConfigListWidgetMixin",
     "ShortcutsConfigScreenMixin",

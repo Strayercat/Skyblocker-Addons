@@ -1,5 +1,7 @@
 package com.skyblockeraddons.client;
 
+import com.skyblockeraddons.client.config.AddonsConfig;
+import com.skyblockeraddons.client.darkauction.DarkAuctionFlip;
 import com.skyblockeraddons.client.slayer.SlayerSession;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -15,6 +17,8 @@ public class SkyblockerAddonsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        AddonsConfig.load();
+        DarkAuctionFlip.init();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> dispatcher.register(
                 ClientCommands.literal("skyblockeraddons")
                         .then(ClientCommands.literal("slayer")
