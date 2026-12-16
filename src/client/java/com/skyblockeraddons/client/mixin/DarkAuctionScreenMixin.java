@@ -20,7 +20,7 @@ public abstract class DarkAuctionScreenMixin {
     protected AbstractContainerMenu menu;
 
     @Inject(method = "extractSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"))
-    private void skyblockeraddons$highlightBid(CallbackInfo ci, @Local(name = "graphics") GuiGraphicsExtractor graphics, @Local(name = "slot") Slot slot) {
+    private void skyblockeraddons$highlightBid(CallbackInfo ci, @Local(name = "graphics", argsOnly = true) GuiGraphicsExtractor graphics, @Local(name = "slot", argsOnly = true) Slot slot) {
         int color = DarkAuctionFlip.highlightColor(menu, slot);
         if (color != 0) graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, color);
     }

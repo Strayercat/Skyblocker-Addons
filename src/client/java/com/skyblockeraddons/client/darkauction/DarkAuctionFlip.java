@@ -1,7 +1,6 @@
 package com.skyblockeraddons.client.darkauction;
 
 import com.skyblockeraddons.client.config.AddonsConfig;
-import de.hysky.skyblocker.injected.SkyblockerStack;
 import de.hysky.skyblocker.skyblock.item.tooltip.ItemTooltip;
 import de.hysky.skyblocker.skyblock.item.tooltip.info.TooltipInfoType;
 import de.hysky.skyblocker.utils.Location;
@@ -44,7 +43,7 @@ public final class DarkAuctionFlip {
         ItemTooltipCallback.EVENT.register((stack, _, _, lines) -> {
             AddonsConfig config = AddonsConfig.get();
             if (!config.darkAuctionMaxBidTooltip || !Utils.isOnSkyblock()) return;
-            if (config.darkAuctionMaxBidOnlyInDarkAuction && !isInDarkAuction()) return;
+            if (config.darkAuctionMaxBidOnlyInDarkAuction && notInDarkAuction()) return;
             OptionalDouble price = lowestBin(stack);
             if (price.isEmpty()) return;
             int minProfit = config.darkAuctionMinProfit;
@@ -55,8 +54,8 @@ public final class DarkAuctionFlip {
         });
     }
 
-    public static boolean isInDarkAuction() {
-        return Utils.getLocation() == Location.DARK_AUCTION;
+    public static boolean notInDarkAuction() {
+        return Utils.getLocation() != Location.DARK_AUCTION;
     }
 
     public static double maxBid(double sellPrice) {
@@ -73,15 +72,15 @@ public final class DarkAuctionFlip {
 
     public static OptionalDouble lowestBin(ItemStack stack) {
         if (stack.isEmpty()) return OptionalDouble.empty();
-        String id = ((SkyblockerStack) (Object) stack).getSkyblockApiId();
-        if (id == null || id.isEmpty()) return OptionalDouble.empty();
+        String id = stack.getSkyblockApiId();
+        if (id.isEmpty()) return OptionalDouble.empty();
         Object2DoubleMap<String> data = TooltipInfoType.LOWEST_BINS.getData();
         if (data == null || !data.containsKey(id)) return OptionalDouble.empty();
         return OptionalDouble.of(data.getDouble(id));
     }
 
     public static int highlightColor(AbstractContainerMenu menu, Slot slot) {
-        if (!AddonsConfig.get().darkAuctionHighlightBids || !isInDarkAuction()) return 0;
+        if (!AddonsConfig.get().darkAuctionHighlightBids || notInDarkAuction()) return 0;
         int minProfit = AddonsConfig.get().darkAuctionMinProfit;
         if (menu != cachedMenu || menu.getStateId() != cachedStateId || minProfit != cachedMinProfit) {
             cachedMenu = menu;
@@ -143,7 +142,7 @@ public final class DarkAuctionFlip {
         boolean nameMentionsBid = name.toLowerCase(Locale.ROOT).contains("bid");
         List<String> lines = new ArrayList<>();
         lines.add(name);
-        lines.addAll(((SkyblockerStack) (Object) stack).skyblocker$getLoreStrings());
+        lines.addAll(stack.skyblocker$getLoreStrings());
         for (String line : lines) {
             if (!nameMentionsBid && !line.toLowerCase(Locale.ROOT).contains("bid")) continue;
             Matcher matcher = COINS.matcher(line);
